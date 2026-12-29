@@ -1,0 +1,10 @@
+/inputs/
+/data/
+/qc/
+/tables/
+/figures/
+/pathways/libraries/
+/pathways/qc/
+/pathways/tables/
+/pathways/figures/
+__pycache__/

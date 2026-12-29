@@ -1,0 +1,4 @@
+/inputs/
+/results/
+*.rds
+*.tsv.gz
