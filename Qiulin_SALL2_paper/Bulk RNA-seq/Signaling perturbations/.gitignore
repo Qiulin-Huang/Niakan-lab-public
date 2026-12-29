@@ -1,0 +1,6 @@
+/inputs/
+/tables/
+/figures/
+__pycache__/
+.venv/
+.Rhistory
