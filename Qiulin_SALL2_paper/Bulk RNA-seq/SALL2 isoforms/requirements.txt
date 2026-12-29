@@ -1,0 +1,5 @@
+biopython==1.88
+pyahocorasick==2.3.1
+pyfastx==2.3.1
+reportlab==4.4.10
+PyMuPDF>=1.25
