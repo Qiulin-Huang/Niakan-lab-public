@@ -1,6 +1,6 @@
 # Guided and spontaneous priming
 
-These scripts reproduce the guided time-course analyses in Figures 3A–D and 3F and the expression profiles in Figure 4F. They use the joint matrix of guided (G, E8) and spontaneous (S, N2B27) libraries. The spontaneous cultures switched to E8 after day 10.
+These scripts reproduce the guided time-course analyses in Figures 3A–F and the expression profiles in Figure 4F. They use the joint matrix of guided (G, E8) and spontaneous (S, N2B27) libraries. The spontaneous cultures switched to E8 after day 10.
 
 ## Inputs
 
@@ -20,6 +20,7 @@ The rerun used R 4.1.3, DESeq2 1.34.0, limma 3.50.3 and Python 3.8.10. Install t
 python -m pip install -r requirements.txt
 Rscript --vanilla 01_time_course.R
 python 02_time_course_plots.py
+python replot_3E.py
 python 03_enrichment.py
 ```
 
@@ -30,6 +31,8 @@ The scripts save numerical outputs to `tables/` and analysis plots to `figures/`
 **3A.** The expression model uses group labels formed from genotype, time and priming arm. Naïve samples of the same genotype share one group across arms. The DESeq2 variance-stabilizing transformation uses `blind = FALSE`. For plotting, limma removes the batch effect while retaining the group design. The first batch contains guided naïve, day-5 and day-10 libraries. Guided P5 and all spontaneous libraries belong to the second batch. PCA is fitted to all 48 libraries and the 24 guided samples are shown.
 
 **3B–D.** Each time and arm has its own DESeq2 model on raw counts, with three clones per genotype. Each Wald contrast is mutant versus control, with Benjamini–Hochberg adjustment across genes. The first count plot groups genes by the sign of the log2 fold change. The second requires an adjusted p value below 0.05 and an absolute log2 fold change of at least one. The day-10 volcano plots use those same thresholds. The TE labels mark significantly upregulated genes from the specified panel. The PrE labels identify the selected PrE genes.
+
+**3E.** The heatmaps use the 24 guided samples from the integrated expression matrix. The script explicitly orders the genes and clones, then derives the labels from the same rows and columns as the plotted values. Each gene is standardized across those 24 samples using the population standard deviation. Each block has its own color scale. The script exports a PDF, a PNG and the labeled Z-scores under `figures/`. To reuse a previously integrated matrix, run `python replot_3E.py --matrix path/to/matrix.csv`.
 
 **3F.** Genes are ranked by descending day-10 guided log2 fold change after excluding undefined values. GSEApy runs each collection separately with 1,000 permutations, seed 123, weight 1 and gene set sizes of 15–500 after matching. The cell-type plot shows five selected signatures from the complete C8 test. The blastocyst plot shows all three curated signatures. Tied ranks can be ordered differently across software builds.
 
