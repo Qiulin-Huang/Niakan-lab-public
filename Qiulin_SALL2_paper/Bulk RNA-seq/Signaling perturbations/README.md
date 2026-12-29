@@ -1,6 +1,6 @@
 # Signaling perturbations at day 10
 
-These scripts reproduce the analyses for Figures 6A–C and S7A. They start at the filtered, gene-labeled featureCounts matrix used by the original notebooks.
+These scripts reproduce the analyses for Figures 6A–C and S7A and prepare the five input lists for Figure S7B. They start at the filtered, gene-labeled featureCounts matrix used by the original notebooks.
 
 ## Inputs
 
@@ -17,9 +17,10 @@ The verification used R 4.1.3 with DESeq2 1.34.0 and Python 3.8.10. From this di
 python -m pip install -r requirements.txt
 Rscript --vanilla 01_count_models.R
 python 02_plot_signaling.py
+python 03_enrichr_lists.py
 ```
 
-The R script writes the transformed matrix, a contrast list, ten DESeq2 result tables and the R session information to `tables/`. The Python script writes plot summaries there and vector PDFs in `figures/`. The journal panels were assembled separately.
+The R script writes the transformed matrix, a contrast list, ten DESeq2 result tables and the R session information to `tables/`. The plotting script writes plot summaries there and vector PDFs in `figures/`. The journal panels were assembled separately.
 
 ## Volcano plots
 
@@ -32,6 +33,12 @@ The original DESeq2 analyses fit a separate one-factor model for each comparison
 | S7A, left pair | Mutant in E6 + TGFβ + FGF2 or E8 | Control in the same medium |
 | S7A, middle pair | E6 + FGF2 | E6 + TGFβ + FGF2, same genotype |
 | S7A, right pair | Control or mutant in E6 | Control in E6 + TGFβ + FGF2 |
+
+## Pathway analysis inputs for S7B
+
+`03_enrichr_lists.py` writes five headerless, one-column files in `tables/enrichr/`. The original contrast numbers are 1 and 12 for FGF2 withdrawal in controls and mutants, 4 and 10 for A83-01 treatment in controls and mutants, and 8 for mutant versus control in E8.
+
+The source notebook selected genes with positive log2 fold change and nominal Wald p < 0.05, excluding empty symbols and labels containing spaces. The volcano plots above use a different filter. The subsequent enrichment step used the KEGG 2021 Human library in Enrichr and the Enrichment Analysis Visualizer Appyter for the pathway UMAP. Adjusted pathway p values apply at that stage. The script stops at the local gene lists and makes no web requests.
 
 ## Expression profiles in 6C
 
